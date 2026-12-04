@@ -1,0 +1,11 @@
+simbol,parameter,nilai_dasar,satuan,sebaran_monte_carlo,jenis,sumber,url
+L,Beban sebelum lepas (fraksi beban penuh),1.0,pu,Tetap 1.0,Asumsi,Beban penuh dipilih sebagai kasus terburuk,
+H,Konstanta inersia turbin-generator,3.5,s,Uniform 3.0-4.5,Literatur,2.5-6 s untuk unit termal 2 kutub; unit uap 130 MW = 4 s; unit uap 60 MW = 3.3 s (Fernandez-Guillamon dkk.); 2.9-4.5 s untuk PLTU batu bara (ERCOT 2018),https://arxiv.org/pdf/2004.02951 ; https://www.ercot.com/files/docs/2018/04/04/Inertia_Basic_Concepts_Impacts_On_ERCOT_v0.pdf
+Td,Waktu tunda: sinyal trip sampai katup mulai bergerak,0.15,s,Normal(0.15; 0.03) dipotong pada 0.02,Asumsi,Bagian elektronik sekitar 35-50 ms (Emerson; Woodward); sisanya waktu pembuangan oli hidraulik diasumsikan,https://d1-auth.emerson.com/documents/automation/electronic-turbine-overspeed-protection-en-861784.pdf ; https://www.woodward.com/products/publication-asset/03415
+Tv,Waktu tutup katup stop (katup sehat),0.30,s,Normal(0.30; 0.06) dipotong pada 0.05,Literatur (rata-rata); asumsi (sebaran),Katup stop dan intercept menutup dalam sekitar 0.30 s (U.S. EPR FSAR Tier 2 Bab 10.2),https://www.nrc.gov/docs/ML1025/ML102571224.pdf
+Tv_lambat,Waktu tutup katup saat katup lambat,-,s,"Uniform 1.0-5.0, terjadi dengan peluang p_lambat",Asumsi skenario,Mewakili katup tersangkut sebagian atau aliran oli hidraulik terhambat,
+p_lambat,Peluang katup lambat,0.02,-,Diuji 0; 0.005; 0.01; 0.02; 0.05,Asumsi skenario,Tidak ada data publik yang dipakai; hasil dibaca sebagai perbandingan skenario,
+tau,Konstanta waktu uap terperangkap,0.30,s,Uniform 0.2-0.5,Literatur dan asumsi,Nilai tipikal konstanta waktu turbine bowl model IEEEG1 = 0.3 s; dipakai sebagai wakil seluruh uap terperangkap,https://gridkit.readthedocs.io/en/latest/models/generated/phasor-dynamics/governor/ieeeg1/index.html
+batas_trip,Kisaran setting trip overspeed,110,% nominal,-,Literatur,"NRC SER South Texas Project: katup menutup sekitar 111%, cadangan sekitar 112%",https://www.nrc.gov/docs/ML1106/ML110610124.pdf
+batas_desain,Batas desain putaran,120,% nominal,-,Literatur,NRC SER South Texas Project: putaran tidak melebihi 120% jika kontrol normal gagal,https://www.nrc.gov/docs/ML1106/ML110610124.pdf
+rpm_nominal,"Putaran nominal turbin 2 kutub, jaringan 50 Hz",3000,rpm,-,Fakta teknis,60 x 50 Hz / 1 pasang kutub,
