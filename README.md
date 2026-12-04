@@ -7,8 +7,10 @@
 | **Nama** | Ulil Amrie ZA |
 | **NPM** | 2506564292 |
 | **Program** | Magister Teknik Kimia, Peminatan Manajemen Keselamatan Proses, Universitas Indonesia |
+| **Mata kuliah** | Analisis Data dalam Keselamatan Proses 2026 |
+| **Dosen** | Ir. Riezqa Andika, Ph.D. |
 | **Tugas** | Tugas pengganti UAS: pembuatan satu model |
-| **Versi** | v1 (4 Desember 2026) |
+| **Versi** | v2 (4 Desember 2026) |
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sambildzikir/simulasi-overspeed-turbin/blob/main/simulasi_overspeed.ipynb)
 
