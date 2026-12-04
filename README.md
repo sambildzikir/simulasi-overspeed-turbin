@@ -9,7 +9,7 @@
 | **Program** | Magister Teknik Kimia, Peminatan Manajemen Keselamatan Proses, Universitas Indonesia |
 | **Mata kuliah** | Analisis Data dalam Keselamatan Proses 2026 |
 | **Dosen** | Ir. Riezqa Andika, Ph.D. |
-| **Tugas** | UAS: pembuatan MOdel First Principles - Github |
+| **Tugas** | UAS: pembuatan Model First Principles - Github |
 | **Versi** | v3 (4 Desember 2026) |
 
 ### Mulai di sini
