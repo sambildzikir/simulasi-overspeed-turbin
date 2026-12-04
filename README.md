@@ -14,7 +14,7 @@
 
 ### Mulai di sini
 
-| | Untuk apa |
+|Link | Keterangan |
 |---|---|
 | [![Simulasi interaktif](https://img.shields.io/badge/Buka-simulasi%20interaktif-257de0)](https://sambildzikir.github.io/simulasi-overspeed-turbin/) | Mencoba model langsung di browser dengan slider, tanpa kode |
 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sambildzikir/simulasi-overspeed-turbin/blob/main/simulasi_overspeed.ipynb) | Menjalankan model Python lengkap (model utama tugas ini) |
