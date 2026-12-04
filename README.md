@@ -10,9 +10,16 @@
 | **Mata kuliah** | Analisis Data dalam Keselamatan Proses 2026 |
 | **Dosen** | Ir. Riezqa Andika, Ph.D. |
 | **Tugas** | Tugas pengganti UAS: pembuatan satu model |
-| **Versi** | v2 (4 Desember 2026) |
+| **Versi** | v3 (4 Desember 2026) |
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sambildzikir/simulasi-overspeed-turbin/blob/main/simulasi_overspeed.ipynb)
+### Mulai di sini
+
+| | Untuk apa |
+|---|---|
+| [![Simulasi interaktif](https://img.shields.io/badge/Buka-simulasi%20interaktif-257de0)](https://sambildzikir.github.io/simulasi-overspeed-turbin/) | Mencoba model langsung di browser dengan slider, tanpa kode |
+| [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sambildzikir/simulasi-overspeed-turbin/blob/main/simulasi_overspeed.ipynb) | Menjalankan model Python lengkap (model utama tugas ini) |
+
+Simulasi interaktif: https://sambildzikir.github.io/simulasi-overspeed-turbin/
 
 ---
 
@@ -45,6 +52,7 @@ Repo ini berisi model simulasi kenaikan putaran (overspeed) turbin uap ketika ge
 10. [Asumsi dan keterbatasan](#10-asumsi-dan-keterbatasan)
 11. [Referensi](#11-referensi)
 12. [Pernyataan penggunaan AI](#12-pernyataan-penggunaan-ai)
+13. [Riwayat versi](#13-riwayat-versi)
 
 ---
 
@@ -168,9 +176,11 @@ Dalam kenyataan, nilai parameter tidak pasti: waktu tunda dan waktu tutup berbed
 | L | Tetap 1,0 | Kasus terburuk |
 | H | Uniform 3,0–4,5 s | Rentang literatur |
 | τ | Uniform 0,2–0,5 s | Asumsi di sekitar nilai tipikal |
-| Td | Normal (rata-rata 0,15 s; simpangan baku 0,03 s) | Asumsi variasi antar kejadian |
-| Tv (katup sehat) | Normal (rata-rata 0,30 s; simpangan baku 0,06 s) | Rata-rata dari literatur, variasi diasumsikan |
+| Td | Normal, rata-rata = nilai dasar (0,15 s), simpangan baku 20% dari rata-rata | Asumsi variasi antar kejadian |
+| Tv (katup sehat) | Normal, rata-rata = nilai dasar (0,30 s), simpangan baku 20% dari rata-rata | Rata-rata dari literatur, variasi diasumsikan |
 | Katup lambat | Peluang 2%; jika terjadi, Tv uniform 1–5 s | **Asumsi skenario**, diuji untuk beberapa nilai peluang |
+
+Di notebook Colab dan simulasi interaktif, rata-rata L, Td, dan Tv mengikuti nilai yang diatur dengan slider, sehingga parameter cukup diubah di satu tempat. H dan τ tetap diacak dalam rentang literatur.
 
 ---
 
@@ -227,43 +237,43 @@ Setiap parameter dinaikkan dan diturunkan 20% satu per satu. Inersia H dan beban
 
 ## 7. Tutorial menjalankan model
 
-### Tutorial A: menjalankan di Google Colab (disarankan)
+Ada dua cara mencoba model ini. **Tutorial A** paling mudah, cukup dengan browser. **Tutorial B** menjalankan model Python lengkap yang menjadi model utama tugas ini.
+
+### Tutorial A: simulasi interaktif di browser
+
+**Langkah 1 — Di browser (laptop atau HP):** buka https://sambildzikir.github.io/simulasi-overspeed-turbin/ atau klik tombol **Buka simulasi interaktif** di atas.
+
+**Langkah 2 — Di halaman simulasi:** geser slider di bagian **1. Atur parameter**. Grafik putaran dan kartu hasil di bagian 2 langsung berubah. Penjelasan singkat setiap parameter ada di bawah slidernya.
+
+**Langkah 3 — Di halaman simulasi:** klik tombol contoh untuk melihat skenario siap pakai:
+
+| Tombol | Yang terlihat |
+|---|---|
+| Contoh: katup sehat | Puncak sekitar 108%, di bawah setting trip |
+| Contoh: katup lambat (2,4 detik) | Puncak sekitar 121%, melewati batas desain |
+| Contoh: sistem trip lambat (Td 0,5 detik) | Puncak sekitar 113%, melewati setting trip |
+
+**Langkah 4 — Di halaman simulasi:** di bagian **3. Monte Carlo**, geser slider peluang katup lambat, lalu klik **Jalankan 100.000 simulasi**. Peluang melewati 110% dan 120% serta histogramnya diperbarui. Monte Carlo memakai nilai beban, Td, dan Tv dari slider di bagian 1.
+
+### Tutorial B: model Python di Google Colab
 
 Tidak perlu memasang apa pun. Cukup akun Google.
 
-**Langkah 1 — Di GitHub (web):** di halaman repo ini, klik tombol **Open in Colab** di bagian atas README.
+**Langkah 1 — Di GitHub (web):** klik tombol **Open in Colab** di bagian atas README.
 
 **Langkah 2 — Di Google Colab:** login dengan akun Google jika diminta. Jika muncul peringatan bahwa notebook tidak dibuat oleh Google, klik **Run anyway** (Tetap jalankan). Notebook ini hanya memakai library standar dan tidak mengakses file Anda.
 
-**Langkah 3 — Di Google Colab:** klik menu **Runtime → Run all** (atau tekan **Ctrl + F9**). Tunggu sampai semua sel selesai, biasanya kurang dari satu menit.
+**Langkah 3 — Di Google Colab:** klik menu **Runtime → Run all** (atau **Ctrl + F9**). Tunggu sampai semua sel selesai, biasanya kurang dari satu menit.
 
-**Langkah 4 — Di Google Colab:** gulir ke bawah dan baca hasil per bagian:
+**Langkah 4 — Di Google Colab:** di **Bagian 2**, geser slider parameter. Grafik diperbarui otomatis. Jika tidak berubah, klik sel tersebut lalu tekan **Shift + Enter**.
 
-| Bagian | Yang dilihat |
-|---|---|
-| 2 | Tabel parameter dan sumbernya |
-| 4 | Grafik putaran: katup sehat vs katup lambat |
-| 5 | Selisih simulasi numerik vs rumus (harus sangat kecil) |
-| 6 | Tabel waktu tutup katup maksimum |
-| 7 | Histogram dan peluang melewati 120% |
-| 8 | Grafik sensitivitas |
+**Langkah 5 — Di Google Colab:** di **Bagian 3**, geser slider peluang katup lambat untuk melihat hasil Monte Carlo. Jika Anda baru saja mengubah slider di Bagian 2, jalankan ulang sel Bagian 3 dengan **Shift + Enter**.
 
-**Langkah 5 — Di Google Colab:** coba skenario sendiri di **Bagian 9 (Coba sendiri)**. Ubah angka di antara tanda `# ====== UBAH ANGKA DI SINI ======`, lalu tekan **Shift + Enter** pada sel itu. Contoh yang bisa dicoba:
+**Langkah 6 — Di Google Colab:** untuk melihat kode suatu sel, klik **Show code** pada sel tersebut (atau klik dua kali judul selnya). Kode inti model ada di sel **Kode model** pada Bagian 1.
 
-| Coba ubah | Pertanyaan yang dijawab |
-|---|---|
-| `Tv = 1.0` | Bagaimana jika katup agak lambat? |
-| `H = 2.8` | Bagaimana jika rotor lebih ringan? |
-| `L = 0.5` | Bagaimana jika lepas beban terjadi saat beban setengah? |
-| `Td = 0.5` | Bagaimana jika sistem trip lambat merespons? |
+**Langkah 7 (opsional) — Di Google Colab:** untuk menyimpan perubahan, klik **File → Save a copy in Drive**. Perubahan di Colab **tidak** otomatis masuk ke repo GitHub ini.
 
-Di bawah grafik, notebook menampilkan status (di bawah 110%, antara 110–120%, atau melewati 120%) dan waktu tutup katup maksimum untuk kombinasi yang Anda masukkan.
-
-**Langkah 6 (opsional) — Di Google Colab:** untuk menyimpan perubahan Anda, klik **File → Save a copy in Drive**. Perubahan di Colab **tidak** otomatis masuk ke repo GitHub ini.
-
-### Tutorial B: memperbarui repo dari Colab (opsional)
-
-Jika Anda pemilik repo dan ingin menyimpan perubahan notebook kembali ke GitHub:
+### Tutorial C: memperbarui repo dari Colab (opsional, untuk pemilik repo)
 
 **Langkah 1 — Di Google Colab:** klik **File → Save a copy in GitHub**.
 
@@ -271,9 +281,9 @@ Jika Anda pemilik repo dan ingin menyimpan perubahan notebook kembali ke GitHub:
 
 **Langkah 3 — Di Google Colab:** isi pesan commit singkat, misalnya "Ubah parameter H", lalu klik **OK**.
 
-**Langkah 4 — Di GitHub (web):** buka repo dan pastikan notebook sudah berubah. Catatan: gambar di folder `figures/` tidak ikut diperbarui oleh cara ini.
+**Langkah 4 — Di GitHub (web):** buka repo dan pastikan notebook sudah berubah. Gambar di folder `figures/` dan halaman simulasi interaktif tidak ikut diperbarui oleh cara ini.
 
-### Tutorial C: menjalankan di komputer sendiri (opsional)
+### Tutorial D: menjalankan di komputer sendiri (opsional)
 
 Memerlukan Python 3.10 atau lebih baru.
 
@@ -296,22 +306,24 @@ pip install -r requirements.txt
 jupyter notebook
 ```
 
-**Langkah 4 — Di Jupyter (browser):** klik **Kernel → Restart & Run All**.
+**Langkah 4 — Di Jupyter (browser):** klik **Kernel → Restart & Run All**. Slider hanya berfungsi di Google Colab; di Jupyter, ubah angka di sel slider secara langsung lalu jalankan ulang sel tersebut.
 
 ---
 
 ## 8. Panduan membaca kode
 
-Setiap fungsi di notebook mewakili satu bagian persamaan:
+Semua fungsi model ada di sel **Kode model** (Bagian 1 notebook). Setiap fungsi mewakili satu bagian persamaan:
 
-| Fungsi | Persamaan | Bagian notebook | Fungsinya |
+| Fungsi | Persamaan | Dipakai di | Fungsinya |
 |---|---|---|---|
-| `katup(t, Td, Tv)` | (1) | 3 | Bukaan katup pada waktu t |
-| `simulasi(L, H, Td, Tv, tau)` | (2) dan (3) | 3 | Menyelesaikan persamaan diferensial secara numerik, menghasilkan kurva putaran terhadap waktu |
-| `puncak_rumus(L, H, Td, Tv, tau)` | (4) | 3 | Menghitung puncak putaran langsung dari keseimbangan energi |
-| `tv_kritis(batas, L, H, Td, tau)` | Kebalikan (4) | 6 | Waktu tutup katup maksimum agar tidak melewati batas |
-| `monte_carlo(N, p_lambat)` | (4) diulang N kali | 7 | Mengambil sampel parameter acak dan menghitung puncak untuk setiap sampel |
-| `peluang(x, batas)` | Statistik | 7 | Peluang melewati batas beserta selang kepercayaan 95% |
+| `katup(t, Td, Tv)` | (1) | Bagian 2 | Bukaan katup pada waktu t |
+| `simulasi(L, H, Td, Tv, tau)` | (2) dan (3) | Bagian 2, Lampiran A | Menyelesaikan persamaan diferensial secara numerik, menghasilkan kurva putaran terhadap waktu |
+| `puncak_rumus(L, H, Td, Tv, tau)` | (4) | Bagian 2 dan 3, Lampiran A dan D | Menghitung puncak putaran langsung dari keseimbangan energi |
+| `tv_kritis(batas, L, H, Td, tau)` | Kebalikan (4) | Bagian 2, Lampiran B | Waktu tutup katup maksimum agar tidak melewati batas |
+| `monte_carlo(N, p_lambat, L, Td, Tv)` | (4) diulang N kali | Bagian 3, Lampiran C | Mengambil sampel parameter acak dan menghitung puncak untuk setiap sampel |
+| `peluang(x, batas)` | Statistik | Bagian 3 | Peluang melewati batas beserta selang kepercayaan 95% |
+
+Halaman simulasi interaktif (`index.html`) memakai rumus yang sama, ditulis ulang dalam JavaScript: fungsi `bukaan`, `simulasi`, `puncakRumus`, `tvKritis`, dan `monteCarlo`.
 
 ---
 
@@ -320,7 +332,8 @@ Setiap fungsi di notebook mewakili satu bagian persamaan:
 ```
 simulasi-overspeed-turbin/
 ├── README.md                    Penjelasan dan tutorial (file ini)
-├── simulasi_overspeed.ipynb     Notebook model, siap dijalankan di Google Colab
+├── simulasi_overspeed.ipynb     Notebook model (model utama), siap dijalankan di Google Colab
+├── index.html                   Halaman simulasi interaktif (GitHub Pages)
 ├── parameter_literatur.csv      Daftar parameter, sebaran Monte Carlo, dan sumbernya
 ├── requirements.txt             Library Python yang dibutuhkan
 └── figures/                     Grafik hasil yang ditampilkan di README
@@ -366,4 +379,14 @@ Semua sumber di bawah dapat diakses publik, kecuali yang ditandai berbayar.
 
 ## 12. Pernyataan penggunaan AI
 
-Kode, notebook, dan README di repo ini disusun dengan bantuan asisten AI (Claude, Anthropic), sesuai izin dosen untuk menggunakan AI dalam pembuatan kode dan README. Pemilihan topik dan arah model ditentukan oleh penulis. Penulis bertanggung jawab penuh atas isi dan interpretasi model ini.
+Kode, notebook, halaman simulasi interaktif, dan README di repo ini disusun dengan bantuan asisten AI (Claude, Anthropic), sesuai izin dosen untuk menggunakan AI dalam pembuatan kode dan README. Pemilihan topik dan arah model ditentukan oleh penulis. Penulis bertanggung jawab penuh atas isi dan interpretasi model ini.
+
+---
+
+## 13. Riwayat versi
+
+| Versi | Tanggal | Perubahan |
+|---|---|---|
+| v1 | 4 Desember 2026 | Model awal: simulasi, validasi, batas waktu tutup katup, Monte Carlo, sensitivitas |
+| v2 | 4 Desember 2026 | Menambahkan mata kuliah dan dosen di halaman judul |
+| v3 | 4 Desember 2026 | Menambahkan simulasi interaktif (GitHub Pages); menyederhanakan notebook menjadi 4 bagian inti dengan slider dan lampiran; Monte Carlo mengikuti nilai parameter yang diatur |
